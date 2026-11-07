@@ -1,0 +1,102 @@
+import { useState } from "react";
+import oshi from "../assets/oshi.webp";
+import { bookingUrl } from "../constants/site";
+import { useServicesFromSheet } from "../useServicesFromSheet";
+import BrowserBar from "./BrowserBar";
+
+function Services() {
+  const { services, status } = useServicesFromSheet();
+  const [currentServiceIdx, setCurrentServiceIdx] = useState(0);
+  const currentService = services[currentServiceIdx];
+  const nextService = () =>
+    setCurrentServiceIdx((current) => (current + 1) % services.length);
+  const previousService = () =>
+    setCurrentServiceIdx(
+      (current) => (current - 1 + services.length) % services.length,
+    );
+
+  return (
+    <section className="services" id="services">
+      <header>
+        <div>
+          <p className="eyebrow">THE MENU</p>
+          <h2>
+            Pick your
+            <br />
+            <em>mood.</em>
+          </h2>
+        </div>
+        <p>
+          Every appointment includes a mini consultation, customized map, and
+          aftercare guidance.
+        </p>
+      </header>
+      {status === "loading" && <p className="svc-status">Loading services…</p>}
+      {status === "error" && (
+        <p className="svc-status">Couldn't load services right now.</p>
+      )}
+      {status === "ready" && currentService && (
+        <div className="service-showcase">
+          <div className="service-typography" aria-hidden="true">
+            {currentService.name
+              .split(" ")[0]
+              .toUpperCase()
+              .split("")
+              .map((character, index) => (
+                <span key={index}>{character}</span>
+              ))}
+          </div>
+          <div className="service-window">
+            <BrowserBar label="MY LASH LOOKBOOK" />
+            <div className="window-body">
+              <button
+                className="nav-zone left-zone"
+                onClick={previousService}
+                aria-label="Previous service"
+                type="button"
+              >
+                <span className="nav-arrow">‹</span>
+              </button>
+              <button
+                className="nav-zone right-zone"
+                onClick={nextService}
+                aria-label="Next service"
+                type="button"
+              >
+                <span className="nav-arrow">›</span>
+              </button>
+              <div className="polaroid-container">
+                <div className="cute-star star-tl">✦</div>
+                <div className="cute-star star-br">✧</div>
+                <div className="bubbly-badge">{currentService.index}</div>
+                <div className="polaroid">
+                  <div className="polaroid-img-wrapper">
+                    <img src={oshi} alt={currentService.name} />
+                  </div>
+                  <div className="polaroid-text">
+                    <h3>{currentService.name}</h3>
+                    <p>{currentService.description}</p>
+                    <b>{currentService.price}</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      <div className="square-note">
+        <span>READY WHEN YOU ARE</span>
+        <br />
+        <a
+          className="pill dark"
+          href={bookingUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          book your appointment ↗
+        </a>
+      </div>
+    </section>
+  );
+}
+export default Services;
