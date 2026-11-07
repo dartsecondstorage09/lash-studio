@@ -1,6 +1,3 @@
-import oshi from "./assets/oshi.webp";
-import { useServicesFromSheet } from "./useServicesFromSheet";
-import { useInstagramPostsFromSheet } from "./useInstagramPostsFromSheet";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
