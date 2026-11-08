@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import Papa from "papaparse";
-const POSTS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYSW_nwG2o4EARfb_wg3xhKR_wyaP97QWSSVg32QFxPfuGbALf25dd1fzY2NEDhMZcKof72RSTRKY4/pub?gid=2029422137&single=true&output=csv";
+const POSTS_CSV_URL =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYSW_nwG2o4EARfb_wg3xhKR_wyaP97QWSSVg32QFxPfuGbALf25dd1fzY2NEDhMZcKof72RSTRKY4/pub?gid=2029422137&single=true&output=csv";
 
 function extractInstagramUrl(raw) {
   if (!raw) return null;
-  const match = raw.match(/https:\/\/www\.instagram\.com\/(?:p|reel)\/[^\s"'<>]+/);
+  const match = raw.match(
+    /https:\/\/www\.instagram\.com\/(?:p|reel)\/[^\s"'<>]+/,
+  );
   return match ? match[0] : null;
 }
 export function useInstagramPostsFromSheet(limit = 3) {
@@ -13,9 +16,22 @@ export function useInstagramPostsFromSheet(limit = 3) {
 
   useEffect(() => {
     fetch(POSTS_CSV_URL)
-      .then((res) => res.text())
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Could not load Instagram posts");
+        }
+
+        return res.text();
+      })
       .then((csv) => {
-        const { data } = Papa.parse(csv, { header: true, skipEmptyLines: true });
+        const { data, errors } = Papa.parse(csv, {
+          header: true,
+          skipEmptyLines: true,
+        });
+
+        if (errors.length > 0) {
+          throw new Error("Could not read Instagram posts");
+        }
         const cleaned = data
           .map((row) => ({
             index: row.index?.trim(),

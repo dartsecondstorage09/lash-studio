@@ -84,6 +84,22 @@ function Services() {
           </div>
         </div>
       )}
+      {status === "ready" && services.length === 0 && (
+        <div className="service-fallback">
+          <p>
+            Our service menu is being refreshed. Visit Square to view current
+            availability and pricing.
+          </p>
+          <a
+            className="pill dark"
+            href={bookingUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            view booking menu ↗
+          </a>
+        </div>
+      )}
       <div className="square-note">
         <span>READY WHEN YOU ARE</span>
         <br />

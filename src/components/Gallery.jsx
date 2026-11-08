@@ -35,6 +35,18 @@ function Gallery() {
               caption={post.caption}
             />
           ))}
+        {status === "ready" && posts.length === 0 && (
+          <div className="gallery-fallback">
+            <p>Fresh looks are on the way.</p>
+            <a
+              href="https://www.instagram.com/beautyandbarbellls/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Follow us on Instagram ↗
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
