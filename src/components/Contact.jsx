@@ -5,7 +5,7 @@ import BrowserBar from "./BrowserBar";
 function Contact() {
   return (
     <section className="contact" id="contact">
-      <BrowserBar label="LET'S MAKE A DATE" />
+      <BrowserBar label="Beauty & Barbell" />
       <div className="contact-body">
         <div>
           <p className="eyebrow">YOUR NEXT APPOINTMENT</p>
@@ -42,8 +42,9 @@ function Contact() {
       </div>
       <footer>
         © 2025 Beauty & Barbells{" "}
-        <img className="lash-mark" src={logo} alt="Beauty & Barbells" /> MADE
-        WITH CARE
+        <a href='#home'>
+          <img className="lash-mark" src={logo} alt="Beauty & Barbells" /> 
+        </a>
       </footer>
     </section>
   );

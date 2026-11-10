@@ -1,8 +1,8 @@
 :root {
   --ink: #151411;
-  --cream: #f7f5ef;
+  --cream: #ffe9cf;
   --paper: #fffefa;
-  --blue: #cbdbe7;
+  --blue: #dbbfa6;
   --cocoa: #a28d7a;
   --mono: "DM Mono", monospace;
   --serif: "Playfair Display", Georgia, serif;
@@ -157,8 +157,8 @@ h2 em {
 }
 .eye img {
   position: absolute;
-  width: 75%;
-  max-width: 75%;
+  width: 110%;
+  max-width: 125%;
   height: 75%;
   max-height: 75%;
   object-fit: contain;
@@ -428,15 +428,17 @@ h2 em {
 .left-zone {
   left: 0;
   justify-content: flex-start;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.08), transparent);
 }
 
 .right-zone {
   right: 0;
   justify-content: flex-end;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.08), transparent);
 }
 
 .nav-zone:hover {
-  background: rgba(0, 0, 0, 0.03);
+
 }
 
 .nav-arrow {
@@ -741,6 +743,10 @@ footer {
 }
 footer .lash-mark {
   width: 90px;
+}
+footer a{
+  display: block;
+  margin: 0 auto;
 }
 
 @media (max-width: 720px) {

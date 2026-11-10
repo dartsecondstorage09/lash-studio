@@ -1,4 +1,4 @@
-import oshi from "../assets/oshi.webp";
+import oshi from "../assets/new_oshi.webp";
 import BrowserBar from "./BrowserBar";
 
 function Home() {
@@ -25,17 +25,11 @@ function Home() {
         <div className="hero-card">
           <BrowserBar label="MY LASH LOOKBOOK" />
           <div className="bubble one">
-            soft
+            gym
             <br />
             girl
             <br />
             energy
-          </div>
-          <div className="bubble two">
-            ✦<br />
-            lash
-            <br />
-            artist
           </div>
           <div className="eye">
             <img
@@ -46,7 +40,7 @@ function Home() {
           </div>
           <div className="hero-label">
             <b>beauty & barbell set</b>
-            <span>made to linger</span>
+            <span>lash artist</span>
           </div>
           <strong className="star">✦</strong>
         </div>

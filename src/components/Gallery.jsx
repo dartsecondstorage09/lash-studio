@@ -15,10 +15,7 @@ function Gallery() {
             <em>muses.</em>
           </h2>
         </div>
-        <p>
-          Each set is personalized. These are only a few beautiful
-          possibilities.
-        </p>
+   
       </header>
       <div className="gallery-grid">
         {status === "loading" && (

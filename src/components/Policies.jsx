@@ -23,9 +23,9 @@ function Policies() {
       <div>
         <p className="eyebrow">THE FINE PRINT</p>
         <h2>
-          Kind to you.
+          Booking
           <br />
-          <em>Clear for all.</em>
+          <em>Policies</em>
         </h2>
       </div>
       <div>
