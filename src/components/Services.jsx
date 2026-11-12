@@ -21,13 +21,13 @@ function Services() {
         <div>
           <p className="eyebrow">THE MENU</p>
           <h2>
-            Pick your
+            Explore
             <br />
-            <em>mood.</em>
+            <em>services.</em>
           </h2>
         </div>
         <p>
-          Every appointment includes a mini consultation, customized map, and
+          Every appointment includes a mini consultation, customized detailing, and
           aftercare guidance.
         </p>
       </header>
@@ -71,7 +71,19 @@ function Services() {
                 <div className="bubbly-badge">{currentService.index}</div>
                 <div className="polaroid">
                   <div className="polaroid-img-wrapper">
-                    <img src={oshi} alt={currentService.name} />
+                    <img
+                      key={currentService.index}
+                      src={currentService.image || oshi}
+                      alt={currentService.name}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      onLoad={() => console.log("Loaded:", currentService.name, currentService.image)}
+                      onError={(e) => {
+                      console.warn("Image failed:", e.currentTarget.src);
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = oshi;
+                      }}
+                    />
                   </div>
                   <div className="polaroid-text">
                     <h3>{currentService.name}</h3>

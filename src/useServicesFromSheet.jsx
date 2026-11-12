@@ -1,8 +1,22 @@
 import { useEffect, useState } from "react";
 import Papa from "papaparse";
 
+
+function resolveImage(value) {
+  const v = value?.trim();
+  if (!v) return "";
+
+  // Google Drive share link -> URL that works inside <img>
+  const drive = v.match(
+    /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*?id=)([\w-]+)/
+  );
+  if (drive) return `https://drive.google.com/thumbnail?id=${drive[1]}&sz=w800`;
+
+  // Any other direct image URL
+  return /^https?:\/\//i.test(v) ? v : "";
+}
 const SHEET_CSV_URL =
-  "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYSW_nwG2o4EARfb_wg3xhKR_wyaP97QWSSVg32QFxPfuGbALf25dd1fzY2NEDhMZcKof72RSTRKY4/pub?gid=0&single=true&output=csv";
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQgjem-ZnOKn_JrefzfPMW92Yw27l0OBQcMCIvv83cRO8JX3K9WaaL4Kq7Ot3oHC0hjoimRyaKPB6n6/pub?gid=0&single=true&output=csv";
 export function useServicesFromSheet() {
   const [services, setServices] = useState([]);
   const [status, setStatus] = useState("loading");
@@ -32,8 +46,9 @@ export function useServicesFromSheet() {
             description: row.description?.trim(),
             price: row.price?.trim(),
             duration: row.duration?.trim(),
-            image: row.image?.trim(),
+            image: resolveImage(row.image),
           }))
+          .filter((row) => row.name) 
           .sort((a, b) => Number(a.index) - Number(b.index));
         setServices(cleaned);
         setStatus("ready");

@@ -1,20 +1,48 @@
 const policies = [
   [
-    "Deposits",
-    "A non-refundable deposit reserves your appointment and is applied to your service total.",
+    "Booking & Deposits",
+    [
+      "All appointments require a $20 non-refundable deposit to secure your spot.",
+      "Deposits go toward your total service cost.",
+      "Remaining balance is due day of appointment (card accepted, tips in cash preferred).",
+    ],
   ],
   [
-    "Booking Etiquette",
-    "Please give 24 hours’ notice so your appointment can be offered to someone else. Late cancellations incur a 50% service fee.",
+    "Cancellation Policy",
+    [
+      "48 hours notice required to reschedule or cancel.",
+      "Cancellations under 48 hours -> deposit forfeited.",
+      "No-call/no-shows -> charged 50% of service.",
+    ],
   ],
   [
-    "Grace Period",
-    "Arrive on time! A 10-minute grace period is offered for late arrivals. Otherwise, your appointment will be cancelled and the full service fee will be charged.",
+    "Late Policy",
+    [
+      "10 min grace period",
+      "Over 15 minutes late -> appointment must be rescheduled, deposit forfeited.",
+      "Late arrival must be rescheduled with a new deposit.",
+    ],
   ],
   [
-    "Aftercare",
-    "Come with clean lashes, skip oil-based products, and let your new set have its moment. A $10 fee is issued otherwise.",
+    "Refill Policy",
+    [
+      "Must have 40% of lashes remaining for it to be considered a fill. Otherwise, it will be booked as a full set.",
+      "If you are unsure whether your lashes qualify for a fill, please contact me.",
+    ],
   ],
+  [
+    "Aftercare Responsibility",
+    [
+      "Clients must follow aftercare instructions to ensure retention.",
+      "No refunds if aftercare is not followed.",
+    ],
+  ],
+  [
+    "Guest & Child Policy",
+    [
+      "No extra guests or children allowed in the lash room (safety + focus).",
+    ],
+  ]
 ];
 
 function Policies() {
@@ -30,12 +58,18 @@ function Policies() {
       </div>
       <div>
         {policies.map(([title, text], index) => (
-          <details open={index === 0} key={title}>
+          <details key={title}>
             <summary>
               {title}
               <b>+</b>
             </summary>
-            <p>{text}</p>
+            <ul>
+              {Array.isArray(text) ? (
+                text.map((item, i) => <li key={i}>{item}</li>)
+              ) : (
+                <li>{text}</li>
+              )}
+            </ul>
           </details>
         ))}
       </div>

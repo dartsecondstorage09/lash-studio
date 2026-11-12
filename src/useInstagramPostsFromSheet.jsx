@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Papa from "papaparse";
 const POSTS_CSV_URL =
-  "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYSW_nwG2o4EARfb_wg3xhKR_wyaP97QWSSVg32QFxPfuGbALf25dd1fzY2NEDhMZcKof72RSTRKY4/pub?gid=2029422137&single=true&output=csv";
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQgjem-ZnOKn_JrefzfPMW92Yw27l0OBQcMCIvv83cRO8JX3K9WaaL4Kq7Ot3oHC0hjoimRyaKPB6n6/pub?gid=2029422137&single=true&output=csv";
 
 function extractInstagramUrl(raw) {
   if (!raw) return null;

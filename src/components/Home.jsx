@@ -1,4 +1,5 @@
 import oshi from "../assets/new_oshi.webp";
+import home from "../assets/home_image.jpg";
 import BrowserBar from "./BrowserBar";
 
 function Home() {
@@ -8,15 +9,14 @@ function Home() {
         <div className="hero-copy">
           <p className="eyebrow">LASH ARTIST • MESQUITE, TX</p>
           <h1>
-            Your new
+            Beauty is an art.
             <br />
-            <em>signature</em>
+            <em>Confidence</em>
             <br />
-            look.
+            is a feeling.
           </h1>
           <p>
-            Thoughtfully crafted lashes that feel like you, your natural rhythm,
-            and the beauty you carry every day.
+            Thoughtfully curated beauty services, customized to enhance what makes you uniquely you. A little beauty, discipline, and a whole lot of grace.
           </p>
           <a className="pill" href="#services">
             explore sets <b>↓</b>
@@ -24,25 +24,13 @@ function Home() {
         </div>
         <div className="hero-card">
           <BrowserBar label="MY LASH LOOKBOOK" />
-          <div className="bubble one">
-            gym
-            <br />
-            girl
-            <br />
-            energy
-          </div>
-          <div className="eye">
+          <div className='eye'>
             <img
               className="oshi"
-              src={oshi}
+              src={home}
               alt="Oshi, a model with a soft glam lash set"
             />
           </div>
-          <div className="hero-label">
-            <b>beauty & barbell set</b>
-            <span>lash artist</span>
-          </div>
-          <strong className="star">✦</strong>
         </div>
         <div className="meta">
           SCROLL TO DISCOVER <i /> 01 / 05
